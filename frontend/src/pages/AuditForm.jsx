@@ -9,13 +9,20 @@ export default function AuditForm() {
   const [searchParams] = useSearchParams();
   const presetDepositId = searchParams.get('deposit_id') || '';
   const [deposits, setDeposits] = useState([]);
-  const [form, setForm] = useState({ deposit_id: presetDepositId, auditor_name: '', actual_weight_kg: '', result: '', notes: '' });
+  const [categories, setCategories] = useState([]);
+  const [form, setForm] = useState({ deposit_id: presetDepositId, category_id: '', auditor_name: '', actual_weight_kg: '', notes: '' });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    apiRequest('/api/deposits?status=pending')
-      .then(setDeposits)
+    Promise.all([
+      apiRequest('/api/deposits?status=pending'),
+      apiRequest('/api/categories')
+    ])
+      .then(([pendingDeposits, availableCategories]) => {
+        setDeposits(pendingDeposits);
+        setCategories(availableCategories);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
@@ -29,9 +36,9 @@ export default function AuditForm() {
   async function submit(event) {
     event.preventDefault();
     if (!form.deposit_id) return setError('Setoran wajib dipilih.');
+    if (!form.category_id) return setError('Kategori hasil audit wajib dipilih.');
     if (!form.auditor_name.trim()) return setError('Nama auditor wajib diisi.');
     if (form.actual_weight_kg === '' || Number(form.actual_weight_kg) < 0) return setError('Berat aktual harus berupa angka tidak negatif.');
-    if (!['sesuai', 'selisih', 'ditolak'].includes(form.result)) return setError('Hasil audit wajib dipilih.');
     setError('');
     try {
       await apiRequest('/api/audits', {
@@ -64,14 +71,12 @@ export default function AuditForm() {
               <option key={deposit.id} value={deposit.id}>{deposit.depositor_name} - {deposit.weight_kg} kg</option>
             ))}
           </select></label>
+          <label>Kategori hasil pemeriksaan<select value={form.category_id} onChange={(event) => update('category_id', event.target.value)}>
+            <option value="">Pilih kategori sampah</option>
+            {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+          </select></label>
           <label>Nama Auditor<input value={form.auditor_name} onChange={(event) => update('auditor_name', event.target.value)} /></label>
           <label>Berat Aktual (kg)<input type="number" step="0.01" min="0" value={form.actual_weight_kg} onChange={(event) => update('actual_weight_kg', event.target.value)} /></label>
-          <label>Hasil<select value={form.result} onChange={(event) => update('result', event.target.value)}>
-            <option value="">Pilih hasil</option>
-            <option value="sesuai">Sesuai</option>
-            <option value="selisih">Selisih</option>
-            <option value="ditolak">Ditolak</option>
-          </select></label>
           <label>Catatan<textarea value={form.notes} onChange={(event) => update('notes', event.target.value)} /></label>
           <button className="primary-button" type="submit">Simpan Audit</button>
         </form>

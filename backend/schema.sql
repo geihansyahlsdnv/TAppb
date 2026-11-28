@@ -15,10 +15,11 @@ create table deposits (
 
 create table audits (
   id uuid primary key default gen_random_uuid(),
-  deposit_id uuid not null unique references deposits(id) on delete cascade,
+  deposit_id uuid unique references deposits(id) on delete set null,
+  category_id uuid not null constraint audits_category_id_fkey references waste_categories(id),
+  deposit_snapshot jsonb not null,
   auditor_name text not null,
   actual_weight_kg numeric(10,2) not null check (actual_weight_kg >= 0),
-  result text not null check (result in ('sesuai', 'selisih', 'ditolak')),
   notes text,
   audited_at timestamptz not null default now()
 );

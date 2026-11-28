@@ -17,7 +17,7 @@ export const depositModel = {
   async getById(id) {
     const { data, error } = await supabase
       .from('deposits')
-      .select('*, waste_categories(id, name), audits(*)')
+      .select('*, waste_categories(id, name), audits(id, category_id, auditor_name, actual_weight_kg, notes, audited_at, audited_category:waste_categories!audits_category_id_fkey(id, name))')
       .eq('id', id)
       .maybeSingle();
     if (error) throw error;
@@ -45,10 +45,10 @@ export const depositModel = {
     return data;
   },
 
-  async setStatus(id, status) {
+  async setClassification(id, categoryId, status) {
     const { data, error } = await supabase
       .from('deposits')
-      .update({ status })
+      .update({ category_id: categoryId, status })
       .eq('id', id)
       .select()
       .maybeSingle();

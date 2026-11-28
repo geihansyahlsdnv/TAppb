@@ -58,13 +58,13 @@ GET {{baseUrl}}/api/audits/replace-with-audit-id
 POST {{baseUrl}}/api/audits
 Content-Type: application/json
 
-{"deposit_id":"20000000-0000-0000-0000-000000000005","auditor_name":"Petugas Tes","actual_weight_kg":3.40,"result":"sesuai","notes":"Berat sesuai"}
+{"deposit_id":"20000000-0000-0000-0000-000000000005","category_id":"10000000-0000-0000-0000-000000000005","auditor_name":"Petugas Tes","actual_weight_kg":3.40,"notes":"Hasil pemeriksaan: elektronik"}
 
 ### Ubah audit
 PUT {{baseUrl}}/api/audits/replace-with-audit-id
 Content-Type: application/json
 
-{"deposit_id":"20000000-0000-0000-0000-000000000005","auditor_name":"Petugas Tes","actual_weight_kg":3.40,"result":"sesuai","notes":"Berat sesuai"}
+{"deposit_id":"20000000-0000-0000-0000-000000000005","category_id":"10000000-0000-0000-0000-000000000005","auditor_name":"Petugas Tes","actual_weight_kg":3.40,"notes":"Hasil pemeriksaan: elektronik"}
 
 ### Hapus audit
 DELETE {{baseUrl}}/api/audits/replace-with-audit-id

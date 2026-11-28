@@ -48,9 +48,9 @@ export default function DepositDetail() {
         </dl>
         {audit && <div className="audit-result">
           <h2>Hasil Audit</h2>
+          <p>Kategori hasil audit: {audit.audited_category?.name || '-'}</p>
           <p>Auditor: {audit.auditor_name}</p>
           <p>Berat aktual: {audit.actual_weight_kg} kg</p>
-          <p>Hasil: {audit.result}</p>
           <p>Catatan: {audit.notes || '-'}</p>
         </div>}
       </article>

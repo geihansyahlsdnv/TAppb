@@ -1,6 +1,6 @@
 import { supabase } from '../config/supabaseClient.js';
 
-const auditSelect = '*, deposits(*, waste_categories(id, name))';
+const auditSelect = 'id, deposit_id, category_id, deposit_snapshot, auditor_name, actual_weight_kg, notes, audited_at, audited_category:waste_categories!audits_category_id_fkey(id, name), deposits(*, waste_categories(id, name))';
 
 export const auditModel = {
   async getAll() {
@@ -25,7 +25,7 @@ export const auditModel = {
   async getByDepositId(depositId) {
     const { data, error } = await supabase
       .from('audits')
-      .select('*')
+      .select('id, deposit_id')
       .eq('deposit_id', depositId)
       .maybeSingle();
     if (error) throw error;
@@ -58,7 +58,7 @@ export const auditModel = {
       .from('audits')
       .delete()
       .eq('id', id)
-      .select('deposit_id')
+      .select('deposit_id, category_id, deposit_snapshot')
       .maybeSingle();
     if (error) throw error;
     return data;

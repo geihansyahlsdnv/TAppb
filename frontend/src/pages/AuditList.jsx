@@ -28,11 +28,17 @@ export default function AuditList() {
         <div className="item-list">
           {audits.map((audit) => {
             const deposit = audit.deposits;
-            const difference = Number(audit.actual_weight_kg) - Number(deposit?.weight_kg || 0);
+            const snapshot = audit.deposit_snapshot || {};
             return (
               <Link className="list-card" key={audit.id} to={`/audits/${audit.id}`}>
-                <div><strong>{deposit?.depositor_name || '-'}</strong><span>{deposit?.waste_categories?.name || '-'}</span></div>
-                <div className="card-meta"><span>Hasil: {audit.result}</span><span>Selisih: {difference.toFixed(2)} kg</span></div>
+                <div>
+                  <strong>{deposit?.depositor_name || snapshot.depositor_name || '-'}</strong>
+                  <span>Kategori hasil audit: {audit.audited_category?.name || '-'}</span>
+                </div>
+                <div className="card-meta">
+                  <span>Kategori saat disetor: {snapshot.category_name || '-'}</span>
+                  <span>Berat aktual: {audit.actual_weight_kg} kg</span>
+                </div>
               </Link>
             );
           })}
