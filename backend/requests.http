@@ -1,0 +1,73 @@
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}/
+
+### Daftar kategori
+GET {{baseUrl}}/api/categories
+
+### Tambah kategori
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{"name":"Bahan Bakar"}
+
+### Detail kategori
+GET {{baseUrl}}/api/categories/10000000-0000-0000-0000-000000000001
+
+### Ubah kategori
+PUT {{baseUrl}}/api/categories/10000000-0000-0000-0000-000000000001
+Content-Type: application/json
+
+{"name":"Plastik"}
+
+### Hapus kategori
+DELETE {{baseUrl}}/api/categories/10000000-0000-0000-0000-000000000001
+
+### Daftar setoran
+GET {{baseUrl}}/api/deposits
+
+### Filter setoran pending
+GET {{baseUrl}}/api/deposits?status=pending
+
+### Detail setoran
+GET {{baseUrl}}/api/deposits/20000000-0000-0000-0000-000000000001
+
+### Tambah setoran
+POST {{baseUrl}}/api/deposits
+Content-Type: application/json
+
+{"depositor_name":"Test Penyetor","category_id":"10000000-0000-0000-0000-000000000001","weight_kg":4.25,"deposit_date":"2026-11-28","status":"pending","notes":"Tes API"}
+
+### Ubah setoran
+PUT {{baseUrl}}/api/deposits/20000000-0000-0000-0000-000000000001
+Content-Type: application/json
+
+{"depositor_name":"Ayu Lestari","category_id":"10000000-0000-0000-0000-000000000001","weight_kg":12.50,"deposit_date":"2026-11-20","status":"audited","notes":"Botol plastik bekas"}
+
+### Hapus setoran
+DELETE {{baseUrl}}/api/deposits/20000000-0000-0000-0000-000000000008
+
+### Daftar audit
+GET {{baseUrl}}/api/audits
+
+### Detail audit
+GET {{baseUrl}}/api/audits/replace-with-audit-id
+
+### Tambah audit
+POST {{baseUrl}}/api/audits
+Content-Type: application/json
+
+{"deposit_id":"20000000-0000-0000-0000-000000000005","auditor_name":"Petugas Tes","actual_weight_kg":3.40,"result":"sesuai","notes":"Berat sesuai"}
+
+### Ubah audit
+PUT {{baseUrl}}/api/audits/replace-with-audit-id
+Content-Type: application/json
+
+{"deposit_id":"20000000-0000-0000-0000-000000000005","auditor_name":"Petugas Tes","actual_weight_kg":3.40,"result":"sesuai","notes":"Berat sesuai"}
+
+### Hapus audit
+DELETE {{baseUrl}}/api/audits/replace-with-audit-id
+
+### Ringkasan
+GET {{baseUrl}}/api/reports/summary
