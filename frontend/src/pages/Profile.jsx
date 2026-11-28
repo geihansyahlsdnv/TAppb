@@ -1,6 +1,6 @@
 const PEMBUAT = {
-  nama: 'Nama Mahasiswa',
-  nim: 'NIM Mahasiswa',
+  nama: 'Geihansyah',
+  nim: '21120122140152',
 };
 
 export default function Profile() {
@@ -20,7 +20,7 @@ export default function Profile() {
         </dl>
       </section>
       <section className="detail-card">
-        <h2>Pembuat</h2>
+        <h2>creator</h2>
         <dl><dt>Nama</dt><dd>{PEMBUAT.nama}</dd><dt>NIM</dt><dd>{PEMBUAT.nim}</dd></dl>
       </section>
     </div>
